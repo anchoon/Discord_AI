@@ -1,0 +1,14 @@
+.env
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+uploads/*
+outputs/*
+logs/*
+data/conversations/*
+
+!uploads/.gitkeep
+!outputs/.gitkeep
+!logs/.gitkeep
