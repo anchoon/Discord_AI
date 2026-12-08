@@ -6,9 +6,11 @@ from core.prompt import SYSTEM_PROMPT
 from tools.exchange_tools import get_exchange
 from tools.excel_tools import analyze_excel
 from tools.file_tools import read_file, write_file
+from tools.html_builder import build_detail_html
 from tools.python_tools import run_python
-from tools.web_tools import fetch_web
+from tools.shorts_tools import fetch_shorts_candidates
 from tools.weather_tools import get_weather
+from tools.web_tools import fetch_web
 
 
 class AIAgent:
@@ -23,6 +25,17 @@ class AIAgent:
             "fetch_web": lambda args: fetch_web(args.get("url", "")),
             "get_exchange": lambda args: get_exchange(args.get("currency", "USD")),
             "get_weather": lambda args: get_weather(args.get("city", "Busan")),
+            "fetch_shorts_candidates": lambda args: fetch_shorts_candidates(
+                args.get("query_or_url", args.get("query", "")),
+                args.get("limit", 10),
+            ),
+            "build_detail_html": lambda args: build_detail_html(
+                args.get("product_name", ""),
+                args.get("target_audience", "일반 고객"),
+                args.get("highlights", ""),
+                args.get("specs", ""),
+                args.get("cta_text", "지금 바로 확인하기"),
+            ),
         }
 
     def _extract_tool_call(self, text: str) -> dict | None:
